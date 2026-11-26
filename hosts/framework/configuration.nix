@@ -12,6 +12,7 @@
         self.nixosModules.apps
         self.nixosModules.environment
         self.nixosModules.core
+        self.nixosModules.docker
       ];
 
       # Networking
