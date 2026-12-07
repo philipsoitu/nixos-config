@@ -5,6 +5,9 @@
 
     flake-parts.url = "github:hercules-ci/flake-parts";
 
+    paseo.url = "github:getpaseo/paseo";
+    paseo.inputs.nixpkgs.follows = "nixpkgs";
+
     wrappers.url = "github:Lassulus/wrappers";
     wrapper-modules.url = "github:BirdeeHub/nix-wrapper-modules";
   };

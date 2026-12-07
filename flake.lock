@@ -97,11 +97,32 @@
         "type": "github"
       }
     },
+    "paseo": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796604201,
+        "narHash": "sha256-XUl7yp7dqnRyFFr7ZkZt0nY7zEBGuIj7BuUW7KAaZgg=",
+        "owner": "getpaseo",
+        "repo": "paseo",
+        "rev": "becf09459737a086d8af4b8d5e6e009317ccb101",
+        "type": "github"
+      },
+      "original": {
+        "owner": "getpaseo",
+        "repo": "paseo",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "flake-parts": "flake-parts",
         "nixpkgs": "nixpkgs",
         "nixpkgs-llama-cpp": "nixpkgs-llama-cpp",
+        "paseo": "paseo",
         "wrapper-modules": "wrapper-modules",
         "wrappers": "wrappers"
       }
