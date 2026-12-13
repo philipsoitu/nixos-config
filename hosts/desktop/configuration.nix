@@ -15,7 +15,11 @@
       ];
 
       # shoutout my trash mobo
-      boot.kernelParams = [ "pcie_aspm=off" ];
+      boot.kernelParams = [
+        "pcie_aspm=off"
+        "amdgpu.runpm=0"
+        "amdgpu.aspm=0"
+      ];
       boot.extraModprobeConfig = ''
         options rtl8821ae fwlps=0 ips=0 swlps=0 msi=1 aspm=0 ant_sel=2
       '';
