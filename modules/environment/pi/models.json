@@ -1,19 +1,17 @@
 {
   "providers": {
-    "ibm-ica": {
-      "baseUrl": "https://api.servicesessentials.ibm.com/v1",
+    "ollama": {
+      "baseUrl": "http://desktop:8080/v1",
       "api": "openai-completions",
-      "apiKey": "$CODEX_API_KEY",
+      "apiKey": "ollama",
       "models": [
         {
-          "id": "rits/deepseek-ai/DeepSeek-V4.1-Flash-1017",
-          "name": "DeepSeek V4.1 Flash (CurveBender)",
-          "reasoning": true,
-          "contextWindow": 1048576,
-          "maxTokens": 1048576,
-          "input": ["text", "image"],
-          "thinkingLevelMap": { "off": "none", "max": "max" }
-        },
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4 35B A3B (Ollama)",
+          "contextWindow": 131072,
+          "maxTokens": 32768,
+          "input": ["text", "image"]
+        }
       ]
     }
   }

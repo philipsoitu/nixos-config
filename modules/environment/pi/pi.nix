@@ -29,13 +29,6 @@
           cp -f ${models} "$HOME/.pi/agent/models.json"
           cp -f ${selectedTheme} "$HOME/.pi/agent/themes/${selectedThemeName}.json"
 
-          if [ -r "$HOME/.pi/agent/ica.env" ]; then
-            set -a
-            # shellcheck disable=SC1091
-            . "$HOME/.pi/agent/ica.env"
-            set +a
-          fi
-
           exec ${pkgs.pi-coding-agent}/bin/pi --use-theme ${selectedThemeName} "$@"
         '';
       };
