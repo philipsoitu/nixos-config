@@ -3,6 +3,7 @@
 
     plugins = with pkgs.vimPlugins; [
       nvim-lspconfig
+      conform-nvim
     ];
 
     runtimePkgs = with pkgs; [
@@ -18,6 +19,10 @@
       svelte-language-server
       vtsls
       gopls
+      stylua
+      nixfmt
+      prettier
+      gofumpt
     ];
 
     lua = builtins.readFile ./lspconfig.lua;

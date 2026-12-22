@@ -1,3 +1,28 @@
+local conform = require("conform")
+
+conform.setup({
+  formatters_by_ft = {
+    lua = { "stylua" },
+    nix = { "nixfmt" },
+    python = { "ruff_format" },
+    javascript = { "prettier" },
+    javascriptreact = { "prettier" },
+    typescript = { "prettier" },
+    typescriptreact = { "prettier" },
+    svelte = { "prettier" },
+    json = { "prettier" },
+    css = { "prettier" },
+    html = { "prettier" },
+    go = { "gofumpt" },
+    c = { "clang_format" },
+    cpp = { "clang_format" },
+  },
+})
+
+vim.keymap.set("n", "<C-f>", function()
+  conform.format({ async = true, lsp_format = "fallback" })
+end, { desc = "Format buffer" })
+
 vim.lsp.enable({
   "lua_ls",
   "nil_ls",
@@ -29,24 +54,6 @@ vim.lsp.config("lua_ls", {
       }
     }
   }
-})
-
-vim.api.nvim_create_autocmd("BufWritePre", {
-  callback = function(args)
-    local filetype = vim.bo[args.buf].filetype
-    if filetype == "arduino" or filetype == "javascript" or filetype == "javascriptreact" then
-      return
-    end
-
-    local format_opts = { async = false, bufnr = args.buf }
-    if filetype == "python" then
-      format_opts.filter = function(client)
-        return client.name == "ruff"
-      end
-    end
-
-    vim.lsp.buf.format(format_opts)
-  end,
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
