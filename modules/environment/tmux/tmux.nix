@@ -36,6 +36,7 @@
         set -g status-left "#S"
         set -g mouse on
         set -g focus-events on
+        set -g allow-passthrough on
         set -g extended-keys on
 
         bind -n M-1 select-window -t 1
