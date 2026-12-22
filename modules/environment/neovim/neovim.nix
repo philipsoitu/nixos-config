@@ -7,6 +7,7 @@
 
     environment.systemPackages = [
       self.packages.${pkgs.stdenv.hostPlatform.system}.neovim
+      pkgs.unzip
     ];
   };
 
