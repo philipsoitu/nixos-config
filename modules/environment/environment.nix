@@ -20,6 +20,7 @@
 
       environment.systemPackages = with pkgs; [
         codex
+        gh
         typst
       ];
     };
@@ -35,6 +36,7 @@
         runtimeInputs = [
 
           pkgs.codex
+          pkgs.gh
           pkgs.typst
 
           self'.packages.neovim
