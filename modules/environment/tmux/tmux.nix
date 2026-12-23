@@ -12,6 +12,13 @@
     { pkgs, ... }:
     let
       tmuxConfig = pkgs.writeText "tmux.conf" ''
+        # Avoid inheriting terminal-specific terminfo from the outer terminal.
+        set-environment -g -r TERMINFO
+        set-environment -g -r TERMINFO_DIRS
+        set-environment -g -r TERMCAP
+        set -g default-shell "${pkgs.bashInteractive}/bin/bash"
+        set-environment -g SHELL "${pkgs.bashInteractive}/bin/bash"
+
         unbind C-b
         set -g prefix C-Space
         bind C-Space send-prefix

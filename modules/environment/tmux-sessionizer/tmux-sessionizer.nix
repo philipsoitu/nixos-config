@@ -16,12 +16,17 @@
 
         runtimeInputs = with pkgs; [
           fzf
+          nix
+          gnugrep
           self.packages.${pkgs.stdenv.hostPlatform.system}.tmux
           findutils
           coreutils
         ];
 
-        text = builtins.readFile ./tmux-sessionizer.sh;
+        text = ''
+          export TMUX_SESSIONIZER_DEFAULT_SHELL="${pkgs.bashInteractive}/bin/bash"
+          ${builtins.readFile ./tmux-sessionizer.sh}
+        '';
       };
     };
 }
