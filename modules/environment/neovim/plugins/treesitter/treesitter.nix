@@ -16,6 +16,7 @@
         lua
         nix
         python
+        rust
         svelte
         tsx
         typescript

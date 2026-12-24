@@ -23,6 +23,8 @@
       nixfmt
       prettier
       gofumpt
+      rust-analyzer
+      rustfmt
     ];
 
     lua = builtins.readFile ./lspconfig.lua;

@@ -14,6 +14,7 @@ conform.setup({
     css = { "prettier" },
     html = { "prettier" },
     go = { "gofumpt" },
+    rust = { "rustfmt" },
     c = { "clang_format" },
     cpp = { "clang_format" },
   },
@@ -35,6 +36,7 @@ vim.lsp.enable({
   "svelte",
   "vtsls",
   "gopls",
+  "rust_analyzer",
 })
 
 vim.lsp.config("arduino_language_server", {
