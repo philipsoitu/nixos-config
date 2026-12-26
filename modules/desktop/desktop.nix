@@ -18,6 +18,6 @@
   perSystem =
     { pkgs, self', ... }:
     {
-      packages.desktop = self'.hyprland;
+      packages.desktop = self'.packages.hyprland;
     };
 }

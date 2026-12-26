@@ -49,22 +49,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-llama-cpp": {
-      "locked": {
-        "lastModified": 1779013856,
-        "narHash": "sha256-iazdm9MsL1cqRjGywMRofRX7Njkn11or3ennqedpx4s=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "dea49413a4cf3be31dc2afb836a90eeee4a5d3c2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "dea49413a4cf3be31dc2afb836a90eeee4a5d3c2",
-        "type": "github"
-      }
-    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1796739320,
@@ -118,7 +102,6 @@
       "inputs": {
         "flake-parts": "flake-parts",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-llama-cpp": "nixpkgs-llama-cpp",
         "paseo": "paseo",
         "wrapper-modules": "wrapper-modules",
         "wrappers": "wrappers"
