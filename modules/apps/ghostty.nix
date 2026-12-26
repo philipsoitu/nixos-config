@@ -9,6 +9,14 @@
       ];
     };
 
+  flake.darwinModules.ghostty =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [
+        self.packages.${pkgs.stdenv.hostPlatform.system}.ghostty
+      ];
+    };
+
   perSystem =
     { pkgs, lib, ... }:
     let
@@ -53,16 +61,20 @@
         keybind = shift+page_down=scroll_page_down
       '';
     in
-    {
-      packages.ghostty = inputs.wrappers.lib.wrapPackage {
-        inherit pkgs;
-        package = pkgs.ghostty;
+    lib.mkIf (pkgs.stdenv.hostPlatform.isLinux || pkgs.stdenv.hostPlatform.isDarwin) {
+      packages.ghostty =
+        if pkgs.stdenv.hostPlatform.isLinux then
+          inputs.wrappers.lib.wrapPackage {
+            inherit pkgs;
+            package = pkgs.ghostty;
 
-        flags = {
-          "--config-file" = "${ghosttyConfig}";
-        };
+            flags = {
+              "--config-file" = "${ghosttyConfig}";
+            };
 
-        flagSeparator = "=";
-      };
+            flagSeparator = "=";
+          }
+        else
+          pkgs.ghostty-bin;
     };
 }

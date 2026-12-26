@@ -9,8 +9,8 @@
     };
 
   perSystem =
-    { pkgs, ... }:
-    {
+    { lib, pkgs, ... }:
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       packages.hyprshot = pkgs.hyprshot;
     };
 }

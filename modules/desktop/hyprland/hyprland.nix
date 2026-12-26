@@ -24,7 +24,7 @@
     let
       hyprlandConfig = pkgs.writeText "hyprland.lua" (builtins.readFile ./hyprland.lua);
     in
-    {
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       packages.hyprland-config = hyprlandConfig;
 
       packages.hyprland = inputs.wrappers.lib.wrapPackage {

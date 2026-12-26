@@ -27,7 +27,6 @@
         self.nvimPlugins.keymaps
         self.nvimPlugins.lspconfig
         self.nvimPlugins.netrw
-        self.nvimPlugins.options
         self.nvimPlugins.tabline
         self.nvimPlugins.telescope
         self.nvimPlugins.treesitter

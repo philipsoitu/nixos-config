@@ -9,7 +9,7 @@
     };
 
   perSystem =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     let
       wofiConfig = pkgs.writeText "wofi.conf" ''
         show=drun
@@ -59,7 +59,7 @@
         }
       '';
     in
-    {
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       packages.wofi = inputs.wrappers.lib.wrapPackage {
         inherit pkgs;
         package = pkgs.wofi;

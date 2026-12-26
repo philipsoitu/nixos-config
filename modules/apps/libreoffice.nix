@@ -7,8 +7,8 @@
     };
 
   perSystem =
-    { pkgs, ... }:
-    {
+    { lib, pkgs, ... }:
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       packages.libreoffice = inputs.wrappers.lib.wrapPackage {
         inherit pkgs;
         package = pkgs.libreoffice-qt;

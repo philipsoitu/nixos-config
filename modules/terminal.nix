@@ -10,8 +10,8 @@
     };
 
   perSystem =
-    { pkgs, ... }:
-    {
+    { lib, pkgs, ... }:
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       packages.terminal = pkgs.writeShellApplication {
         name = "terminal";
 

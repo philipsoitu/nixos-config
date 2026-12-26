@@ -18,8 +18,7 @@
       packages.pi = pkgs.writeShellApplication {
         name = "pi";
 
-        runtimeInputs = [
-          pkgs.pi-coding-agent
+        runtimeInputs = [ pkgs.pi-coding-agent ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
           pkgs.wl-clipboard
         ];
 

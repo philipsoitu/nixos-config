@@ -9,7 +9,7 @@
     };
 
   perSystem =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     let
       quickshellConfig = pkgs.runCommand "quickshell-config" { } ''
         mkdir -p "$out"
@@ -17,7 +17,7 @@
         cp ${./HyprlandWorkspaces.qml} "$out/HyprlandWorkspaces.qml"
       '';
     in
-    {
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       packages.quickshell = pkgs.writeShellApplication {
         name = "quickshell";
 

@@ -9,7 +9,7 @@
     };
 
   perSystem =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     let
       hyprpaperConfig = pkgs.writeText "hyprpaper.conf" ''
         ipc = true
@@ -31,7 +31,7 @@
         }
       '';
     in
-    {
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       packages.hyprpaper = inputs.wrappers.lib.wrapPackage {
         inherit pkgs;
         package = pkgs.hyprpaper;

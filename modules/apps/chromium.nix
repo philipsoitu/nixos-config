@@ -9,8 +9,8 @@
     };
 
   perSystem =
-    { pkgs, ... }:
-    {
+    { lib, pkgs, ... }:
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       packages.chromium = inputs.wrappers.lib.wrapPackage {
         inherit pkgs;
         package = pkgs.chromium;

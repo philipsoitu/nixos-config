@@ -16,8 +16,8 @@
     };
 
   perSystem =
-    { pkgs, ... }:
-    {
+    { lib, pkgs, ... }:
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       packages.hyprcursor = pkgs.rose-pine-hyprcursor;
     };
 }

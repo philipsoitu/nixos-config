@@ -18,8 +18,8 @@
     };
 
   perSystem =
-    { pkgs, ... }:
-    {
+    { lib, pkgs, ... }:
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       packages.orca-slicer = inputs.wrappers.lib.wrapPackage {
         inherit pkgs;
         package = pkgs.orca-slicer;

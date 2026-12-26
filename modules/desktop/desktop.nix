@@ -16,8 +16,8 @@
     };
 
   perSystem =
-    { pkgs, self', ... }:
-    {
+    { lib, pkgs, self', ... }:
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       packages.desktop = self'.packages.hyprland;
     };
 }

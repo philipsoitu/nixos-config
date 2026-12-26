@@ -7,8 +7,8 @@
     };
 
   perSystem =
-    { pkgs, ... }:
-    {
+    { lib, pkgs, ... }:
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       packages.freecad = inputs.wrappers.lib.wrapPackage {
         inherit pkgs;
         package = pkgs.freecad;

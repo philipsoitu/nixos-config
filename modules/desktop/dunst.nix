@@ -9,7 +9,7 @@
     };
 
   perSystem =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     let
       dunstConfig = pkgs.writeText "dunstrc" ''
         [global]
@@ -32,7 +32,7 @@
         foreground = "#ebdbb2"
       '';
     in
-    {
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       packages.dunst = inputs.wrappers.lib.wrapPackage {
         inherit pkgs;
         package = pkgs.dunst;
