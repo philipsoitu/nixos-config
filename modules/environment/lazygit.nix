@@ -11,12 +11,25 @@
   perSystem =
     { pkgs, self', ... }:
     let
+      lazygitConfig = pkgs.writeText "lazygit-config.yml" ''
+        git:
+          diffRenderers:
+            - name: delta side-by-side
+              colorArg: always
+              command: delta --side-by-side --paging=never
+      '';
+
       lazygitWrapped = inputs.wrappers.lib.wrapPackage {
         inherit pkgs;
         package = pkgs.lazygit;
 
+        flags = {
+          "--base-config-file" = toString lazygitConfig;
+        };
+
         runtimeInputs = [
           self'.packages.git
+          pkgs.delta
         ];
       };
     in
