@@ -23,6 +23,7 @@
         self.theme.nvimTheme
         self.nvimPlugins.options
         self.nvimPlugins.gitsigns
+        self.nvimPlugins.diffview
         self.nvimPlugins.keymaps
         self.nvimPlugins.lspconfig
         self.nvimPlugins.netrw
